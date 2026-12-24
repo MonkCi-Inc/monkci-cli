@@ -5,11 +5,11 @@
 
 Inspect GitHub Actions runs and jobs from your terminal with [Monk CI](https://monkci.com). Find a failed workflow, see which job failed, and check the runner and timing for that job. The CLI has read-only access to CI data.
 
-This repository is the public guide and issue tracker for [`@monkci/cli`](https://www.npmjs.com/package/@monkci/cli).
+> **Beta** — The Monk CI CLI is under active development. Commands, flags, and JSON output may change between releases. Please report issues in the [**GitHub repository**](https://github.com/MonkCi-Inc/monkci-cli/issues).
 
 ## Install
 
-Use Node.js 22 or later, npm, and an unlocked OS credential store.
+Install [`@monkci/cli`](https://www.npmjs.com/package/@monkci/cli) with npm. You'll need Node.js 22 or later and an unlocked OS credential store.
 
 ```sh
 npm install -g @monkci/cli
