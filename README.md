@@ -1,7 +1,6 @@
 # Monk CI CLI and MCP Server
 
 [![CLI version](https://img.shields.io/npm/v/%40monkci%2Fcli.svg?label=CLI)](https://www.npmjs.com/package/@monkci/cli)
-[![MCP server version](https://img.shields.io/npm/v/%40monkci%2Fmcp-server.svg?label=MCP%20server)](https://www.npmjs.com/package/@monkci/mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
 
 Inspect GitHub Actions runs and jobs in [Monk CI](https://monkci.com) from your [terminal](#install) or your [coding assistant](#mcp-server). Both tools provide read-only access to CI data and share one CLI login.
@@ -10,7 +9,7 @@ Inspect GitHub Actions runs and jobs in [Monk CI](https://monkci.com) from your 
 
 ## Install
 
-Install [`@monkci/cli`](https://www.npmjs.com/package/@monkci/cli) with npm. You'll need Node.js 22 or later and an unlocked OS credential store.
+Install or update [`@monkci/cli`](https://www.npmjs.com/package/@monkci/cli) with npm. You'll need Node.js 22 or later and an unlocked OS credential store.
 
 ```sh
 npm install -g @monkci/cli
@@ -76,25 +75,18 @@ A successful request can return a failed workflow. Check the run's `conclusion` 
 
 ## MCP server
 
-The optional [`@monkci/mcp-server`](https://www.npmjs.com/package/@monkci/mcp-server) package connects your coding assistant to Monk CI over the Model Context Protocol (MCP). It runs locally over standard input and output (stdio).
-
-[Install the CLI](#install) and [sign in](#sign-in) first. If you're already signed in, install just the server.
-
-```sh
-npm install -g @monkci/mcp-server
-monkci-mcp --version
-```
+The CLI includes a local Model Context Protocol (MCP) server. It runs over standard input and output (stdio) and shares your [CLI login](#sign-in). Run `monkci mcp --help` to check for support. If the command is missing, [update the CLI](#install).
 
 ### Connect your assistant
 
 In Codex CLI, register the server once.
 
 ```sh
-codex mcp add monkci -- monkci-mcp
+codex mcp add monkci -- monkci mcp
 codex mcp list
 ```
 
-For Claude Code, Cursor, VS Code and troubleshooting, see the [setup guide](https://monkci.com/docs/mcp). The client starts `monkci-mcp` as the same OS user who signed in. Keep credentials out of client configuration and prompts. Only connect clients you trust with your CI metadata.
+For Claude Code, Cursor, VS Code and troubleshooting, see the [setup guide](https://monkci.com/docs/mcp). The client starts `monkci mcp` as the same OS user who signed in. Keep credentials out of client configuration and prompts. Only connect clients you trust with your CI metadata.
 
 Ask your assistant to call `get_auth_status` and compare the account with `monkci auth status`. Then try “In the acme organization, show the latest failed workflow and list its failed jobs.” Replace `acme` with a slug from `monkci orgs list`.
 
@@ -116,7 +108,7 @@ Use `monkci auth login` to renew an expired session. Run `monkci auth logout` to
 
 ## Report an issue
 
-[Open an issue](https://github.com/MonkCi-Inc/monkci-cli/issues) with your OS, the output of `monkci --version`, and steps to reproduce the problem. For MCP issues, include your client name and the output of `monkci-mcp --version`. Remove credentials, login codes, and private project details before posting.
+[Open an issue](https://github.com/MonkCi-Inc/monkci-cli/issues) with your OS, the output of `monkci --version`, and steps to reproduce the problem. For MCP issues, include your client name and version. Remove credentials, login codes, and private project details before posting.
 
 ## License
 
