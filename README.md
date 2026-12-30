@@ -1,15 +1,15 @@
-# Monk CI CLI
+# Monk CI CLI and MCP Server
 
-[![npm version](https://img.shields.io/npm/v/%40monkci%2Fcli.svg)](https://www.npmjs.com/package/@monkci/cli)
+[![CLI version](https://img.shields.io/npm/v/%40monkci%2Fcli.svg?label=CLI)](https://www.npmjs.com/package/@monkci/cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
 
-Inspect GitHub Actions runs and jobs from your terminal with [Monk CI](https://monkci.com). Find a failed workflow, see which job failed, and check the runner and timing for that job. The CLI has read-only access to CI data.
+Inspect GitHub Actions runs and jobs in [Monk CI](https://monkci.com) from your [terminal](#install) or your [coding assistant](#mcp-server). Both tools provide read-only access to CI data and share one CLI login.
 
-> **Beta** — The Monk CI CLI is under active development. Commands, flags, and JSON output may change between releases. Please report issues in the [**GitHub repository**](https://github.com/MonkCi-Inc/monkci-cli/issues).
+> **Beta** — The CLI and MCP server are under active development. Commands, tools and response formats may change between releases. Please report issues in the [**GitHub repository**](https://github.com/MonkCi-Inc/monkci-cli/issues).
 
 ## Install
 
-Install [`@monkci/cli`](https://www.npmjs.com/package/@monkci/cli) with npm. You'll need Node.js 22 or later and an unlocked OS credential store.
+Install or update [`@monkci/cli`](https://www.npmjs.com/package/@monkci/cli) with npm. You'll need Node.js 22 or later and an unlocked OS credential store.
 
 ```sh
 npm install -g @monkci/cli
@@ -70,12 +70,45 @@ A successful request can return a failed workflow. Check the run's `conclusion` 
 | `monkci orgs use --clear` | Clear the saved default organization. |
 | `monkci config show` | Check your CLI settings and saved organization. |
 | `monkci health` | Check whether the Monk CI API is reachable. |
-| `monkci auth logout` | Revoke CLI access on this computer. |
+| `monkci auth logout` | Revoke access for the CLI and MCP server on this computer. |
 | `monkci --help` | List commands, filters, and pagination options. |
+
+## MCP server
+
+The CLI includes a local Model Context Protocol (MCP) server. It runs over standard input and output (stdio) and shares your [CLI login](#sign-in). Run `monkci mcp --help` to check for support. If the command is missing, [update the CLI](#install).
+
+### Connect your assistant
+
+In Codex CLI, register the server once.
+
+```sh
+codex mcp add monkci -- monkci mcp
+codex mcp list
+```
+
+For Claude Code, Cursor, VS Code and troubleshooting, see the [setup guide](https://monkci.com/docs/mcp). The client starts `monkci mcp` as the same OS user who signed in. Keep credentials out of client configuration and prompts. Only connect clients you trust with your CI metadata.
+
+Ask your assistant to call `get_auth_status` and compare the account with `monkci auth status`. Then try “In the acme organization, show the latest failed workflow and list its failed jobs.” Replace `acme` with a slug from `monkci orgs list`.
+
+### Tools
+
+| Tool | What it returns |
+| --- | --- |
+| `get_platform_health` | Public API availability. |
+| `get_auth_status` | Signed-in account, active organization and API origin. |
+| `list_organizations` | Organization slugs, roles and billing-only access. |
+| `list_runs` | A page of workflow runs, optionally filtered by status. |
+| `get_run` | Workflow details, duration and job count. |
+| `list_jobs` | Up to 50 jobs for a run attempt per page. |
+| `get_job` | Job result, runner, label and timing. |
+
+Run and job tools require an explicit `org` slug. Pass GitHub `run` and `job` IDs as decimal strings. Omit `attempt` for the latest attempt or supply a known attempt number. The server cannot retrieve raw logs, change workflows or rerun jobs.
+
+Use `monkci auth login` to renew an expired session. Run `monkci auth logout` to revoke the shared credential for both the CLI and MCP server.
 
 ## Report an issue
 
-[Open an issue](https://github.com/MonkCi-Inc/monkci-cli/issues) with your OS, the output of `monkci --version`, and steps to reproduce the problem. Remove credentials, login codes, and private project details before posting.
+[Open an issue](https://github.com/MonkCi-Inc/monkci-cli/issues) with your OS, the output of `monkci --version`, and steps to reproduce the problem. For MCP issues, include your client name and version. Remove credentials, login codes, and private project details before posting.
 
 ## License
 
